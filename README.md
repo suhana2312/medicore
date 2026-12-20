@@ -11,6 +11,7 @@
 | **One-Click Cloud Deploy (Render)** | **https://render.com/deploy?repo=https://github.com/suhana2312/medicore** | Deploys `medicore-web`, `medicore-api`, and `medicore-analytics` permanently via [`render.yaml`](render.yaml) |
 | **OpenAPI 3.1 Specification** | [`docs/openapi.json`](docs/openapi.json) | Live explorer served at `/api/v1/docs` on the API server |
 | **Postman Collection** | [`docs/postman_collection.json`](docs/postman_collection.json) | Ready-to-import collection covering all endpoints |
+| **Project Report (PDF)** | [`docs/MediCore_Project_Report.pdf`](docs/MediCore_Project_Report.pdf) | Print-ready 4-page submission & assessment report with diagrams & CI proof |
 | **15-Assessment Compliance Report** | [`docs/ASSESSMENT_COMPLIANCE_REPORT.md`](docs/ASSESSMENT_COMPLIANCE_REPORT.md) | Evidence matrix, executed test runs & transparent mock disclosures |
 
 ### Demo Sign-In Accounts (Synthetic Only)

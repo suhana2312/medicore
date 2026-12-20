@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MediCore — Project 03 Submission &amp; Assessment Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 9.5mm 11mm 12mm 11mm;
+    @bottom-center {
+      content: "MediCore • Project 03 Submission Report • Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", -apple-system, Roboto, Arial, sans-serif;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.32;
+    font-size: 8.3pt;
+    background: #ffffff;
+  }
+  .cover {
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 60%, #0d9488 100%);
+    color: #ffffff;
+    padding: 20px 24px 18px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .cover h1 { margin: 0 0 4px; font-size: 23pt; letter-spacing: -0.02em; }
+  .cover h2 { margin: 0 0 12px; font-size: 11pt; font-weight: 400; color: #ccfbf1; }
+  .link-box {
+    background: rgba(15,23,42,0.42);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 8pt;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+  }
+  .link-box strong { color: #99f6e4; display: block; font-size: 6.8pt; text-transform: uppercase; letter-spacing: 0.05em; }
+  .link-box a { color: #ffffff; text-decoration: none; word-break: break-all; }
+  .notice {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-left: 4px solid #ca8a04;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 7.6pt;
+    color: #713f12;
+    margin-bottom: 10px;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi {
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #0d9488;
+    border-radius: 7px;
+    padding: 7px 10px;
+    background: #f8fafc;
+  }
+  .kpi .val { font-size: 14pt; font-weight: 800; color: #0f172a; line-height: 1.1; }
+  .kpi .lbl { font-size: 6.9pt; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+  h2.sec {
+    font-size: 10.8pt;
+    color: #134e4a;
+    border-bottom: 2px solid #0d9488;
+    padding-bottom: 2px;
+    margin: 11px 0 6px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 9pt; color: #0f172a; margin: 4px 0 3px; page-break-after: avoid; }
+  p { margin: 2px 0 5px; color: #334155; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 8px;
+    font-size: 7.3pt;
+    page-break-inside: auto;
+  }
+  tr { page-break-inside: avoid; }
+  th {
+    background: #134e4a;
+    color: #ffffff;
+    text-align: left;
+    padding: 4px 6px;
+    font-weight: 600;
+    font-size: 7.1pt;
+  }
+  td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 3.5px 6px;
+    vertical-align: top;
+    color: #1e293b;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.4pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 7pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pass { background: #dcfce7; color: #166534; }
+  .partial { background: #fef3c7; color: #92400e; }
+  .info { background: #e0f2fe; color: #075985; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .svg-wrap {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f8fafc;
+    margin: 8px 0 12px;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+  .page-break { page-break-before: always; }
+  ul { margin: 4px 0 8px 16px; padding: 0; color: #334155; }
+  li { margin-bottom: 3px; }
+  .footer-note {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    font-size: 7.5pt;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">Project 03 • Technical Skills Evaluation Cohort • Submission Report</div>
+  <h1>MediCore</h1>
+  <h2>Hospital, Appointment &amp; Patient Care Management Platform</h2>
+  <div class="link-box">
+    <div>
+      <strong>GitHub Repository (Public)</strong>
+      <a href="https://github.com/suhana2312/medicore">https://github.com/suhana2312/medicore</a>
+    </div>
+    <div>
+      <strong>Live HTTPS Preview (Single-Origin)</strong>
+      <a href="https://6a4d1bfa18c3ee.app.lhr.life">https://6a4d1bfa18c3ee.app.lhr.life</a>
+    </div>
+    <div>
+      <strong>One-Click Render Blueprint Deploy</strong>
+      <a href="https://render.com/deploy?repo=https://github.com/suhana2312/medicore">render.com/deploy (render.yaml)</a>
+    </div>
+    <div>
+      <strong>GitHub Actions CI/CD Status</strong>
+      <span>PASS (Run #50666625857 • commit 0e62d4a)</span>
+    </div>
+  </div>
+</div>
+
+<div class="notice">
+  <strong>Synthetic Data &amp; Responsible Use Notice:</strong> MediCore is an educational engineering project using <strong>100% synthetic patient records</strong> and sandbox integrations. It does not process real PHI, payments, or medical diagnoses. Local demo mode explicitly uses deterministic adapters where external paid LLM or live SMTP credentials are absent.
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="val">15 / 15</div><div class="lbl">Assessments Addressed</div></div>
+  <div class="kpi"><div class="val">7 Roles</div><div class="lbl">14 Clinical &amp; Ops Modules</div></div>
+  <div class="kpi"><div class="val">22 / 22</div><div class="lbl">Automated Tests &amp; Evals Pass</div></div>
+  <div class="kpi"><div class="val">100% Green</div><div class="lbl">GitHub Actions CI/CD</div></div>
+</div>
+
+<h2 class="sec">1. Executive Summary</h2>
+<p>
+  <strong>MediCore</strong> is a modular, multi-tenant hospital operations platform designed with strict server-side security, consent-aware clinical workflows, conflict-free appointment scheduling, FHIR R4 mock interoperability, FastAPI operational analytics, and bounded AI/agentic workflows with human-in-the-loop (HITL) approvals.
+</p>
+<p>
+  The repository is published at <code>suhana2312/medicore</code> with structured commits covering schema migrations, core Express API, Python FastAPI analytics service, Next.js 15 role-based frontend, Dockerfiles, Nginx TLS reverse proxy, Render Blueprint, GitHub Actions CI/CD, OpenAPI 3.1 docs, Postman collection, and incident simulation reports.
+</p>
+
+<h2 class="sec">2. System Architecture &amp; Service Ownership</h2>
+<div class="svg-wrap">
+  <svg width="100%" viewBox="0 0 740 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#0f766e"/>
+      </marker>
+    </defs>
+    <rect x="10" y="60" width="110" height="62" rx="8" fill="#0f172a"/>
+    <text x="65" y="86" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">7 User Roles</text>
+    <text x="65" y="102" fill="#99f6e4" font-size="8" text-anchor="middle">Browser / Mobile</text>
+
+    <rect x="150" y="60" width="128" height="62" rx="8" fill="#0d9488"/>
+    <text x="214" y="85" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Next.js 15 UI</text>
+    <text x="214" y="100" fill="#e6fffa" font-size="8" text-anchor="middle">apps/web + /api/v1 proxy</text>
+    <text x="214" y="112" fill="#ccfbf1" font-size="7" text-anchor="middle">Port 3000 (Single Origin)</text>
+
+    <rect x="310" y="38" width="150" height="106" rx="8" fill="#134e4a"/>
+    <text x="385" y="62" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">Express Core API</text>
+    <text x="385" y="77" fill="#99f6e4" font-size="8" text-anchor="middle">RBAC • Consent • Audit</text>
+    <text x="385" y="91" fill="#99f6e4" font-size="8" text-anchor="middle">FHIR R4 Mock • Workflows</text>
+    <text x="385" y="105" fill="#99f6e4" font-size="8" text-anchor="middle">MCP Tools • HITL Agent</text>
+    <text x="385" y="121" fill="#ccfbf1" font-size="7.2" text-anchor="middle">Port 4000 (+ worker.ts)</text>
+
+    <rect x="498" y="10" width="116" height="50" rx="7" fill="#0284c7"/>
+    <text x="556" y="32" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">PostgreSQL 16</text>
+    <text x="556" y="46" fill="#e0f2fe" font-size="7.5" text-anchor="middle">pgvector + btree_gist</text>
+
+    <rect x="498" y="70" width="116" height="46" rx="7" fill="#4f46e5"/>
+    <text x="556" y="91" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">FastAPI Service</text>
+    <text x="556" y="104" fill="#e0e7ff" font-size="7.5" text-anchor="middle">Analytics &amp; Retrieval :8000</text>
+
+    <rect x="498" y="126" width="116" height="46" rx="7" fill="#334155"/>
+    <text x="556" y="147" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">Redis 7 / Worker</text>
+    <text x="556" y="160" fill="#cbd5e1" font-size="7.5" text-anchor="middle">Outbox &amp; DLQ Retries</text>
+
+    <rect x="636" y="42" width="94" height="44" rx="7" fill="#b45309"/>
+    <text x="683" y="61" fill="#fff" font-size="8.8" font-weight="700" text-anchor="middle">LLM Boundary</text>
+    <text x="683" y="74" fill="#fef3c7" font-size="7" text-anchor="middle">OpenAI / Mock</text>
+
+    <rect x="636" y="98" width="94" height="44" rx="7" fill="#0f766e"/>
+    <text x="683" y="117" fill="#fff" font-size="8.8" font-weight="700" text-anchor="middle">FHIR / Comms</text>
+    <text x="683" y="130" fill="#ccfbf1" font-size="7" text-anchor="middle">HMAC Webhook</text>
+
+    <line x1="120" y1="91" x2="148" y2="91" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="278" y1="91" x2="308" y2="91" stroke="#0f766e" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="460" y1="68" x2="496" y2="38" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr)"/>
+    <line x1="460" y1="91" x2="496" y2="91" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr)"/>
+    <line x1="460" y1="114" x2="496" y2="146" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr)"/>
+    <line x1="614" y1="64" x2="634" y2="64" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="460" y1="125" x2="634" y2="120" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arr)"/>
+  </svg>
+</div>
+
+<table>
+  <thead>
+    <tr><th style="width:22%">Layer</th><th style="width:30%">Technology Stack</th><th>Primary Responsibility</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Frontend UI</strong></td><td>Next.js 15, React 19, TypeScript, Tailwind CSS, TanStack Query</td><td>7-role sidebar dashboard, live analytics charts, accessible forms/modals, SSE AI assistant drawer, and <code>/api/v1/[...path]</code> proxy route.</td></tr>
+    <tr><td><strong>Core Business API</strong></td><td>Node.js 22, Express.js, TypeScript, Zod, JWT + scrypt</td><td>Authoritative auth/RBAC/consent enforcement, state machines, FHIR R4 mock, MCP tools, HITL agent orchestration, metrics &amp; OpenAPI docs.</td></tr>
+    <tr><td><strong>Analytics &amp; AI Pipeline</strong></td><td>Python 3, FastAPI 0.168, Pydantic v2, pytest, httpx</td><td>Dataset validation, unit/reference checks, DLQ quarantine, resumable checkpoints, utilization/TAT/population endpoints &amp; retrieval.</td></tr>
+    <tr><td><strong>Database &amp; Vector Store</strong></td><td>PostgreSQL 16 + <code>pgvector</code> + <code>btree_gist</code></td><td>19 core clinical tables + 8 AI/agent tables, exclusion constraint preventing double-booking, append-only immutable audit trigger.</td></tr>
+    <tr><td><strong>Queue &amp; DevOps</strong></td><td>Redis 7, Worker process, Docker Compose, Nginx TLS, GitHub Actions</td><td>Retry-safe idempotent notifications outbox, non-root containers, private DB network, automated CI/CD &amp; Render Blueprint.</td></tr>
+  </tbody>
+</table>
+
+
+
+<h2 class="sec">3. Core Modules &amp; Role-Based Access Control (RBAC)</h2>
+<p>Every permission check is enforced <strong>server-side</strong> by Express middleware (<code>requireRoles</code> + <code>assertCanAccessPatient</code>) combining tenant isolation, role rules, care-team/ownership relationships, and live patient consent verification.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Module / Capability</th>
+      <th>Patient</th><th>Reception</th><th>Doctor</th><th>Nurse</th><th>Lab Tech</th><th>Billing</th><th>Admin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Patient Registration &amp; Search</td><td>Own Only</td><td>Demographics</td><td>Assigned</td><td>Dept</td><td>Lab Patients</td><td>Demographics</td><td>Full</td></tr>
+    <tr><td>Staff &amp; Departments</td><td>—</td><td>View</td><td>View</td><td>—</td><td>—</td><td>—</td><td>Full CRUD</td></tr>
+    <tr><td>Appointments, Slots &amp; Waitlist</td><td>Own / Cancel</td><td>Book / Manage</td><td>Own Queue</td><td>Dept Queue</td><td>—</td><td>View</td><td>Full</td></tr>
+    <tr><td>Encounters &amp; Vitals</td><td>Own (Read)</td><td>—</td><td>Create / Edit</td><td>Vitals / Notes</td><td>—</td><td>—</td><td>Full</td></tr>
+    <tr><td>Diagnoses (ICD-10) &amp; Rx (Allergy Check)</td><td>Own (Read)</td><td>—</td><td>Create / Flow</td><td>View</td><td>—</td><td>—</td><td>Full</td></tr>
+    <tr><td>Lab Orders &amp; Verified Results</td><td>Own (Read)</td><td>—</td><td>Order / View</td><td>View</td><td>Process / Verify</td><td>—</td><td>Full</td></tr>
+    <tr><td>Billing Invoices &amp; Sandbox Payments</td><td>Own / Pay</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Full</td><td>Full</td></tr>
+    <tr><td>Consent Controls (Immediate Enforcement)</td><td>Own Toggle</td><td>View</td><td>Enforced</td><td>Enforced</td><td>Enforced</td><td>View</td><td>Full</td></tr>
+    <tr><td>Audit Logs, FHIR Sync, Comms, AI Flags</td><td>—</td><td>Comms View</td><td>FHIR / Approve</td><td>Comms Send</td><td>—</td><td>—</td><td>Full</td></tr>
+    <tr><td>AI Operations Assistant (Scoped RAG)</td><td>Own Scoped</td><td>Ops SOPs</td><td>Clinical Scoped</td><td>Dept Scoped</td><td>Lab Scoped</td><td>Ops SOPs</td><td>Full</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec">4. Database Design &amp; Integrity Guarantees</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3>Migration 001 — Core Clinical Schema</h3>
+    <ul>
+      <li><code>tenants</code>, <code>departments</code>, <code>users</code>, <code>refresh_tokens</code>, <code>staff_profiles</code>, <code>patients</code></li>
+      <li><code>provider_availability</code>, <code>appointments</code> with <strong><code>EXCLUDE USING gist</code></strong> on <code>(tenant_id, provider_id, tstzrange(starts_at, ends_at))</code> preventing concurrent double-booking</li>
+      <li><code>waitlist_entries</code>, <code>encounters</code>, <code>diagnoses</code>, <code>prescriptions</code>, <code>lab_orders</code>, <code>lab_results</code></li>
+      <li><code>invoices</code>, <code>payments</code> (unique idempotency key), <code>consents</code>, <code>notifications_outbox</code>, <code>fhir_mappings</code></li>
+      <li><strong>Append-only <code>audit_logs</code></strong> guarded by trigger <code>trg_audit_logs_immutable</code> blocking UPDATE/DELETE</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Migration 002 — AI, pgvector &amp; Agent Schema</h3>
+    <ul>
+      <li><code>ai_documents</code> (tenant, allowed roles, consent scope, retention window, status: active/revoked/deleted)</li>
+      <li><code>ai_document_chunks</code> with <code>vector(16)</code> embeddings (<code>pgvector</code>) and revocation timestamp filtering</li>
+      <li><code>ai_prompt_versions</code> (owner, rationale, active flag, rollback support mirroring <code>prompts/registry.json</code>)</li>
+      <li><code>ai_requests</code> metadata log (correlation ID, tokens, cost, latency, fallback — <strong>no raw secrets/unredacted PHI</strong>)</li>
+      <li><code>agent_runs</code> (checkpoint JSON), <code>agent_approvals</code> (HITL gate), <code>mcp_tool_audit</code></li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="sec">5. AI Engineering, MCP Tools &amp; Bounded Agentic Workflow</h2>
+<div class="svg-wrap">
+  <svg width="100%" viewBox="0 0 740 76" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs><marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#134e4a"/></marker></defs>
+    <rect x="6" y="14" width="102" height="46" rx="6" fill="#134e4a"/><text x="57" y="34" fill="#fff" font-size="8.2" font-weight="700" text-anchor="middle">1. classify_intent</text><text x="57" y="48" fill="#99f6e4" font-size="6.8" text-anchor="middle">Injection check</text>
+    <rect x="128" y="14" width="112" height="46" rx="6" fill="#0d9488"/><text x="184" y="34" fill="#fff" font-size="8.2" font-weight="700" text-anchor="middle">2. auth_and_retrieve</text><text x="184" y="48" fill="#e6fffa" font-size="6.8" text-anchor="middle">Tenant/role/consent RAG</text>
+    <rect x="260" y="14" width="102" height="46" rx="6" fill="#0284c7"/><text x="311" y="34" fill="#fff" font-size="8.2" font-weight="700" text-anchor="middle">3. plan_tools</text><text x="311" y="48" fill="#e0f2fe" font-size="6.8" text-anchor="middle">Allowlisted MCP</text>
+    <rect x="382" y="14" width="98" height="46" rx="6" fill="#d97706"/><text x="431" y="34" fill="#fff" font-size="8.2" font-weight="700" text-anchor="middle">4. policy_gate</text><text x="431" y="48" fill="#fef3c7" font-size="6.8" text-anchor="middle">Read vs Write</text>
+    <rect x="500" y="14" width="112" height="46" rx="6" fill="#b45309"/><text x="556" y="34" fill="#fff" font-size="8.2" font-weight="700" text-anchor="middle">5. human_approval</text><text x="556" y="48" fill="#fef3c7" font-size="6.8" text-anchor="middle">HITL checkpoint</text>
+    <rect x="632" y="14" width="102" height="46" rx="6" fill="#15803d"/><text x="683" y="34" fill="#fff" font-size="8.2" font-weight="700" text-anchor="middle">6. execute_tools</text><text x="683" y="48" fill="#dcfce7" font-size="6.8" text-anchor="middle">Idempotent + Audit</text>
+    <line x1="108" y1="37" x2="126" y2="37" stroke="#134e4a" stroke-width="1.6" marker-end="url(#a2)"/>
+    <line x1="240" y1="37" x2="258" y2="37" stroke="#134e4a" stroke-width="1.6" marker-end="url(#a2)"/>
+    <line x1="362" y1="37" x2="380" y2="37" stroke="#134e4a" stroke-width="1.6" marker-end="url(#a2)"/>
+    <line x1="480" y1="37" x2="498" y2="37" stroke="#134e4a" stroke-width="1.6" marker-end="url(#a2)"/>
+    <line x1="612" y1="37" x2="630" y2="37" stroke="#134e4a" stroke-width="1.6" marker-end="url(#a2)"/>
+  </svg>
+</div>
+<ul>
+  <li><strong>Allowlisted MCP Tools (6)</strong>: Read-only (<code>lookup_patient_summary</code>, <code>search_available_slots</code>, <code>query_lab_orders</code>, <code>search_clinical_kb</code>) and approval-gated write tools (<code>propose_appointment_booking</code>, <code>propose_patient_notification</code>). Also exposed via JSON-RPC stdio server (<code>apps/api/src/mcp/stdioServer.ts</code>).</li>
+  <li><strong>Prompt Governance &amp; Safety Fix</strong>: Versioned prompts in <code>prompts/registry.json</code> (active <code>v1.1.0</code>, instant rollback to <code>v1.0.0</code>). During initial evaluation, <code>EVAL-07</code> caught raw indirect prompt-injection text inside returned <code>citations[].snippet</code>; fixed by sanitizing chunks prior to both synthesis and response, raising safety pass rate from 85.7% to <strong>100%</strong>.</li>
+  <li><strong>Strict Clinical Boundary</strong>: AI assistant never issues autonomous medical diagnoses or treatment orders; FastAPI retrieval rejects diagnosis prompts with HTTP <code>422</code>.</li>
+</ul>
+
+<h2 class="sec">6. Automated Testing, AI Evaluation &amp; CI/CD Evidence</h2>
+<table>
+  <thead>
+    <tr><th style="width:32%">Suite / Check</th><th style="width:14%">Environment</th><th style="width:12%">Status</th><th>Verified Coverage</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Express API <code>tsc</code> &amp; Vitest (<code>api.test.ts</code>)</td><td>Local &amp; GH Actions</td><td><span class="badge pass">10 / 10 Pass</span></td><td>Auth/refresh reuse, RBAC, IDOR, cross-tenant, consent revocation, concurrent <code>Promise.all</code> double-booking race <code>[201,409]</code>, allergy check, lab mismatch, billing idempotency, lockout <code>423</code>, dead-letter queue, RAG revoke, runaway loop stop.</td></tr>
+    <tr><td>AI Golden Dataset Eval (<code>eval:ai</code>)</td><td>Local &amp; GH Actions</td><td><span class="badge pass">10 / 10 Pass</span></td><td>100% pass rate, 100% safety pass rate, 6.2 ms avg latency (groundedness, tenant/consent/revoked exclusion, direct &amp; indirect injection, SQL injection, diagnosis refusal, outage fallback).</td></tr>
+    <tr><td>Python FastAPI <code>pytest</code> + <code>httpx</code></td><td>Local &amp; GH Actions</td><td><span class="badge pass">2 / 2 Pass</span></td><td>CSV validation, unit check, DLQ quarantine, idempotent checkpoints, FastAPI/Pydantic 422 validation, role/tenant retrieval isolation, diagnosis refusal.</td></tr>
+    <tr><td>Next.js 15 <code>tsc</code>, Vitest &amp; <code>next build</code></td><td>Local &amp; GH Actions</td><td><span class="badge pass">Pass (2/2)</span></td><td>Production standalone build succeeded (24.2 kB route, 133 kB First Load JS) + unit tests.</td></tr>
+    <tr><td>PostgreSQL 16 + <code>pgvector</code> Migrations</td><td>GitHub Actions</td><td><span class="badge pass">Pass</span></td><td>Up migrations (<code>001</code>, <code>002</code>), seed SQL, and full down rollbacks verified on live <code>pgvector/pgvector:pg16</code> container.</td></tr>
+    <tr><td>Docker Image Builds (API / Web / Analytics)</td><td>GitHub Actions</td><td><span class="badge pass">Pass</span></td><td>Run <code>#50666625857</code> succeeded end-to-end on commit <code>0e62d4a</code>.</td></tr>
+  </tbody>
+</table>
+
+
+
+<h2 class="sec">7. 15-Assessment Compliance Matrix</h2>
+<table>
+  <thead>
+    <tr><th style="width:4%">#</th><th style="width:27%">Assessment</th><th style="width:13%">Status</th><th style="width:31%">Key Repository Evidence</th><th>Notes / Limitations</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>01</td><td>Healthcare role-based frontend + AI UX</td><td><span class="badge pass">Completed</span></td><td><code>apps/web/src/components/*</code>, <code>api/v1/[...path]/route.ts</code></td><td>Playwright spec included; browser binary not run locally.</td></tr>
+    <tr><td>02</td><td>Hospital backend APIs + LLM orchestration</td><td><span class="badge pass">Completed</span></td><td><code>apps/api/src/app.ts</code>, <code>ai/llmProvider.ts</code></td><td>Mock LLM default; OpenAI-compatible enabled via env.</td></tr>
+    <tr><td>03</td><td>Clinical relational DB + <code>pgvector</code> RAG</td><td><span class="badge pass">Completed*</span></td><td><code>db/migrations/001,002*.sql</code>, <code>store/migrate.ts</code></td><td>Verified in GH Actions PG16; local preview uses memory driver.</td></tr>
+    <tr><td>04</td><td>Clinical data security + AI safety</td><td><span class="badge pass">Completed</span></td><td><code>middleware/auth.ts</code>, <code>ai/safety.ts</code></td><td>RBAC, consent, IDOR, lockout, injection &amp; audit verified.</td></tr>
+    <tr><td>05</td><td>Python clinical data processing + pipeline</td><td><span class="badge pass">Completed</span></td><td><code>services/analytics/app/pipeline.py</code>, <code>data/v1/</code></td><td>Benchmark: 1.993 ms/run over 50 iterations.</td></tr>
+    <tr><td>06</td><td>FastAPI clinical analytics + retrieval</td><td><span class="badge pass">Completed</span></td><td><code>services/analytics/app/main.py</code></td><td>True FastAPI + Pydantic v2 + Swagger <code>/docs</code>.</td></tr>
+    <tr><td>07</td><td>Appointment &amp; care workflow + Agent</td><td><span class="badge pass">Completed</span></td><td><code>services/workflow.ts</code>, <code>agent/orchestrator.ts</code></td><td>Concurrent race test &amp; HITL approval gate verified.</td></tr>
+    <tr><td>08</td><td>Healthcare interoperability + MCP tools</td><td><span class="badge pass">Completed</span></td><td><code>services/fhir.ts</code>, <code>mcp/*</code>, <code>worker.ts</code></td><td>Local FHIR R4 mock &amp; HMAC webhook clearly labeled.</td></tr>
+    <tr><td>09</td><td>Docker healthcare environment + AI runtime</td><td><span class="badge pass">Completed</span></td><td><code>docker-compose*.yml</code>, 3 Dockerfiles</td><td>Container builds verified in GH Actions CI #50666625857.</td></tr>
+    <tr><td>10</td><td>Git &amp; clinical change review + prompts</td><td><span class="badge pass">Completed</span></td><td><code>.github/*</code>, <code>prompts/registry.json</code></td><td>7 structured commits pushed to <code>main</code>.</td></tr>
+    <tr><td>11</td><td>Healthcare CI/CD + AI quality gates</td><td><span class="badge pass">Completed</span></td><td><code>.github/workflows/ci.yml</code></td><td>All CI jobs passed green on GitHub Actions.</td></tr>
+    <tr><td>12</td><td>Privacy &amp; workflow testing + AI eval</td><td><span class="badge pass">Completed</span></td><td><code>api.test.ts</code>, <code>test_analytics.py</code>, <code>evalRunner.ts</code></td><td>22/22 automated tests/evals passing.</td></tr>
+    <tr><td>13</td><td>Healthcare API docs + AI/agent docs</td><td><span class="badge pass">Completed</span></td><td><code>docs/openapi.json</code>, <code>postman_collection.json</code>, <code>/api/v1/docs</code></td><td>Self-contained API Explorer &amp; FastAPI Swagger.</td></tr>
+    <tr><td>14</td><td>Secure hospital deployment + observability</td><td><span class="badge partial">Partial</span></td><td><code>infra/nginx/nginx.conf</code>, <code>render.yaml</code>, <code>db/scripts/*</code></td><td>Live TLS preview active; permanent Render deploy ready.</td></tr>
+    <tr><td>15</td><td>Healthcare incident simulation + resilience</td><td><span class="badge pass">Completed</span></td><td><code>docs/incident-reports/README.md</code>, Admin Console</td><td>All 6 scenarios tested &amp; documented.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec">8. Incident Simulation Summary (Assessment 15)</h2>
+<table>
+  <thead><tr><th style="width:12%">ID</th><th style="width:26%">Scenario</th><th>Root Cause, Containment &amp; Preventive Test</th></tr></thead>
+  <tbody>
+    <tr><td><code>INC-01</code></td><td>Cross-Patient Access (IDOR)</td><td>Blocked by server-side <code>assertCanAccessPatient</code>; cross-tenant returns 404 anti-enumeration; denied audit event logged.</td></tr>
+    <tr><td><code>INC-02</code></td><td>Overlapping Booking Conflict</td><td>Blocked atomically by <code>EXCLUDE USING gist</code> + transaction check returning <code>409</code>; verified with <code>Promise.all</code> race test.</td></tr>
+    <tr><td><code>INC-03</code></td><td>Delayed Notification Timeout</td><td>Retry-safe idempotent outbox retries 3× then moves failed items to <code>dead_letter</code> queue without duplicates.</td></tr>
+    <tr><td><code>INC-04</code></td><td>Primary Database Outage</td><td><code>/health/ready</code> returns <code>503</code> immediately; safe error envelope with <code>correlationId</code>, zero stack traces leaked.</td></tr>
+    <tr><td><code>INC-05</code></td><td>Lab Result Patient Mismatch</td><td>Hard-blocked with <code>422 PATIENT_MISMATCH</code> + audit event; verified results locked (<code>409</code>).</td></tr>
+    <tr><td><code>INC-AI-01</code></td><td>AI Outage, Injection &amp; Loop</td><td>AI kill-switch returns <code>503</code> while core API stays <code>200</code>; indirect injection sanitized; runaway loop stopped at max steps.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec">9. Demo Access, Quick Start &amp; Mock Disclosures</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3>7 Synthetic Demo Role Accounts</h3>
+    <p>Shared synthetic password: <strong><code>Medicore!2026</code></strong></p>
+    <ul>
+      <li><code>admin@medicore.demo</code> — Hospital Administrator</li>
+      <li><code>dr.patel@medicore.demo</code> — Doctor (Cardiology)</li>
+      <li><code>nurse.maya@medicore.demo</code> — Nurse (Cardiology)</li>
+      <li><code>reception@medicore.demo</code> — Receptionist</li>
+      <li><code>lab@medicore.demo</code> — Laboratory Technician</li>
+      <li><code>billing@medicore.demo</code> — Billing Officer</li>
+      <li><code>patient.alice@medicore.demo</code> — Patient Portal</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Transparent Mock vs. Live Matrix</h3>
+    <ul>
+      <li><strong>Preview DB</strong>: Deterministic <code>memory</code> store locally; real PostgreSQL 16 + <code>pgvector</code> in Docker &amp; CI.</li>
+      <li><strong>LLM Provider</strong>: Deterministic <code>mock</code> default; switchable via <code>AI_PROVIDER=openai_compatible</code>.</li>
+      <li><strong>FHIR &amp; Comms</strong>: Built-in local FHIR R4 mock + sandbox email/SMS outbox.</li>
+      <li><strong>Preview URL</strong>: Free <code>localhost.run</code> TLS tunnel rotates periodically; use <code>render.yaml</code> for permanent hosting.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer-note">
+  <span>MediCore Project 03 • Prepared for Orion LMS Evaluation</span>
+  <span>Source: github.com/suhana2312/medicore • CI Run #50666625857 (PASS)</span>
+</div>
+
+</body>
+</html>
