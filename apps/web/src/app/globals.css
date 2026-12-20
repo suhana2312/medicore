@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-start: -4rem;
+  z-index: 100;
+  background: #0f766e;
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: inset-block-start 0.15s ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 0.75rem;
+  outline: 3px solid #134e4a;
+  outline-offset: 2px;
+}
+
+/* Modern native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.875rem;
+  padding: 0;
+  max-inline-size: min(92vw, 36rem);
+  inline-size: 100%;
+  box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive container-query tables with sticky headers */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 68vh);
+  container-type: inline-size;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.medicore-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.medicore-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: #f8fafc;
+}
+
+.medicore-table th,
+.medicore-table td {
+  padding: 0.75rem 1rem;
+  text-align: start;
+  border-block-end: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.medicore-table thead th {
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.medicore-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: #ffffff;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Non-intrusive form validation feedback after interaction */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
