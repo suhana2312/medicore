@@ -2,6 +2,27 @@
 
 > **Educational Assessment Notice**: MediCore uses **100% synthetic patient data** and sandbox integrations. Do not enter real patient records, credentials, payment data, or use for medical diagnosis or treatment decisions.
 
+## Live Project Links & Public Access
+
+| Resource | Link | Notes |
+| --- | --- | --- |
+| **Live Web App (HTTPS Preview)** | **https://6a4d1bfa18c3ee.app.lhr.life** | Live single-origin Next.js UI + `/api/v1/*` proxy *(temporary free `localhost.run` tunnel; rotates periodically while host PC runs)* |
+| **GitHub Repository** | **https://github.com/suhana2312/medicore** | Full source code, Dockerfiles, migrations, tests, CI/CD, and docs |
+| **One-Click Cloud Deploy (Render)** | **https://render.com/deploy?repo=https://github.com/suhana2312/medicore** | Deploys `medicore-web`, `medicore-api`, and `medicore-analytics` permanently via [`render.yaml`](render.yaml) |
+| **OpenAPI 3.1 Specification** | [`docs/openapi.json`](docs/openapi.json) | Live explorer served at `/api/v1/docs` on the API server |
+| **Postman Collection** | [`docs/postman_collection.json`](docs/postman_collection.json) | Ready-to-import collection covering all endpoints |
+| **15-Assessment Compliance Report** | [`docs/ASSESSMENT_COMPLIANCE_REPORT.md`](docs/ASSESSMENT_COMPLIANCE_REPORT.md) | Evidence matrix, executed test runs & transparent mock disclosures |
+
+### Demo Sign-In Accounts (Synthetic Only)
+Open the live link above and click any of the 7 quick-role cards (shared synthetic password: **`Medicore!2026`**):
+- `admin@medicore.demo` — Hospital Administrator (audit logs, AI kill-switch, incident simulation)
+- `dr.patel@medicore.demo` — Doctor (Cardiology)
+- `nurse.maya@medicore.demo` — Nurse (Cardiology)
+- `reception@medicore.demo` — Receptionist (registration, booking, waitlist)
+- `lab@medicore.demo` — Laboratory Technician
+- `billing@medicore.demo` — Billing Officer
+- `patient.alice@medicore.demo` — Patient Portal (consent controls)
+
 ---
 
 ## Quick Start (Local Development)
