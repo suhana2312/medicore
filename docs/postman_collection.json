@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "MediCore Hospital API (v1.0.0 — Complete)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Full Postman collection covering all MediCore modules: auth, departments, staff, availability/slots, patients, appointments, waitlist, encounters, diagnoses, prescriptions, lab orders/results, billing, consents, audit logs, notifications, FHIR R4 mock, analytics, AI RAG/SSE, MCP tools, agent approvals, and incident flags."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "patientAliceId", "value": "30000000-0000-0000-0000-000000000001" },
+    { "key": "drPatelId", "value": "20000000-0000-0000-0000-000000000002" },
+    { "key": "encounterAliceId", "value": "50000000-0000-0000-0000-000000000001" }
+  ],
+  "item": [
+    { "name": "Health - Live", "request": { "method": "GET", "url": "{{baseUrl}}/health/live" } },
+    { "name": "Health - Ready", "request": { "method": "GET", "url": "{{baseUrl}}/health/ready" } },
+    { "name": "Metrics - Prometheus", "request": { "method": "GET", "url": "{{baseUrl}}/metrics" } },
+    { "name": "Docs - OpenAPI JSON", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/openapi.json" } },
+    { "name": "Auth - Login (Admin)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@medicore.demo\",\n  \"password\": \"Medicore!2026\"\n}" }, "url": "{{baseUrl}}/api/v1/auth/login" } },
+    { "name": "Auth - Me", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/auth/me" } },
+    { "name": "Departments - List", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/departments" } },
+    { "name": "Staff - List", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/staff" } },
+    { "name": "Providers - Check Slots", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/providers/{{drPatelId}}/slots?date=2027-01-19" } },
+    { "name": "Patients - List", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/patients?page=1&limit=10" } },
+    { "name": "Patients - Get Detail", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/patients/{{patientAliceId}}" } },
+    { "name": "Appointments - List", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/appointments" } },
+    { "name": "Waitlist - List", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/waitlist" } },
+    { "name": "Encounters - List", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/encounters" } },
+    { "name": "Prescriptions - List", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/prescriptions" } },
+    { "name": "Lab Orders - List", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/lab/orders" } },
+    { "name": "Billing - Invoices", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/billing/invoices" } },
+    { "name": "Consents - Read", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/consents/{{patientAliceId}}" } },
+    { "name": "Audit Logs - Query", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/audit-logs?limit=25" } },
+    { "name": "Notifications - Outbox", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/notifications" } },
+    { "name": "FHIR R4 Mock - Patient", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/fhir/mock/Patient/{{patientAliceId}}" } },
+    { "name": "Analytics - Overview (FastAPI)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/analytics/summary" } },
+    { "name": "Analytics - Utilization", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/analytics/utilization" } },
+    { "name": "Analytics - Lab Turnaround", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/analytics/turnaround" } },
+    { "name": "AI - Grounded Chat", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"message\": \"What is the Potassium BMP-7 reference range?\"\n}" }, "url": "{{baseUrl}}/api/v1/ai/chat" } },
+    { "name": "AI - Prompts Registry", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/ai/prompts" } },
+    { "name": "MCP - Tools Schema", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/mcp/tools" } },
+    { "name": "Agent - Approvals Queue", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/v1/agent/approvals" } }
+  ]
+}

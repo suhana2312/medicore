@@ -1,0 +1,11 @@
+# Staging overrides (Assessment 09 & 14)
+services:
+  api:
+    environment:
+      NODE_ENV: production
+      APP_ENV: staging
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      LOG_LEVEL: info
+  web:
+    environment:
+      NODE_ENV: production

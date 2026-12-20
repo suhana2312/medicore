@@ -1,0 +1,144 @@
+# MediCore Docker Compose (Assessment 09 + AI Extension 09)
+# - Private internal network for PostgreSQL (pgvector) & Redis (never exposed publicly!)
+# - Non-root application containers
+# - Health checks, persistent volumes, resource limits, externalized secrets
+
+networks:
+  public_net:
+  private_data_net:
+    internal: true
+
+volumes:
+  pg_data:
+  redis_data:
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-medicore}
+      POSTGRES_USER: ${POSTGRES_USER:-medicore_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_LOCAL_ONLY}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/migrations/001_core_clinical_schema.sql:/docker-entrypoint-initdb.d/01_core.sql:ro
+      - ./db/migrations/002_ai_pgvector_and_agent_schema.sql:/docker-entrypoint-initdb.d/02_ai.sql:ro
+      - ./db/seeds/001_synthetic_hospital_data.sql:/docker-entrypoint-initdb.d/03_seed.sql:ro
+    networks:
+      - private_data_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-medicore_app} -d ${POSTGRES_DB:-medicore}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - private_data_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  analytics:
+    build:
+      context: .
+      dockerfile: services/analytics/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env.example
+    networks:
+      - private_data_net
+      - public_net
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live')"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_DRIVER: ${DATABASE_DRIVER:-memory}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-medicore_app}:${POSTGRES_PASSWORD:-CHANGE_ME_LOCAL_ONLY}@postgres:5432/${POSTGRES_DB:-medicore}
+      ANALYTICS_SERVICE_URL: http://analytics:8000
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      analytics:
+        condition: service_healthy
+    networks:
+      - private_data_net
+      - public_net
+    ports:
+      - "4000:4000"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    command: ["node", "dist/worker.js"]
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_DRIVER: ${DATABASE_DRIVER:-memory}
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - private_data_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000/api/v1}
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      - public_net
+    ports:
+      - "3000:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 512M

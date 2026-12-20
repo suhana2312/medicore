@@ -1,0 +1,74 @@
+# MediCore Render Blueprint (deployable from GitHub)
+# Note: Free workspace tier allows 1 free Postgres database; defaults to deterministic
+# synthetic memory store (DATABASE_DRIVER=memory) and mock AI provider (AI_PROVIDER=mock)
+# unless DATABASE_URL / OPENAI_API_KEY are configured in Render dashboard secrets.
+
+services:
+  - type: web
+    name: medicore-analytics
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./services/analytics/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/live
+    envVars:
+      - key: PORT
+        value: "8000"
+
+  - type: web
+    name: medicore-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/live
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: staging
+      - key: API_PORT
+        value: "4000"
+      - key: DATABASE_DRIVER
+        value: memory
+      - key: AI_ENABLED
+        value: "true"
+      - key: AI_PROVIDER
+        value: mock
+      - key: FHIR_MODE
+        value: local_mock
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: FHIR_WEBHOOK_SECRET
+        generateValue: true
+      - key: ANALYTICS_SERVICE_URL
+        fromService:
+          type: web
+          name: medicore-analytics
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: medicore-web
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./apps/web/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: NEXT_PUBLIC_API_URL
+        value: /api/v1
+      - key: API_INTERNAL_ORIGIN
+        fromService:
+          type: web
+          name: medicore-api
+          envVarKey: RENDER_EXTERNAL_URL

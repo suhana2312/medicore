@@ -1,0 +1,9 @@
+# MediCore Protected Change Ownership (Assessment 10)
+*                             @medicore-platform-team
+/db/migrations/               @medicore-data-owners @medicore-security-team
+/apps/api/src/middleware/     @medicore-security-team
+/prompts/                     @medicore-safety-team @medicore-platform-team
+/apps/api/src/ai/             @medicore-safety-team
+/apps/api/src/agent/          @medicore-safety-team
+/apps/api/src/mcp/            @medicore-security-team
+/evals/                       @medicore-safety-team
