@@ -1,0 +1,9 @@
+-- Rollback for Migration 002
+DROP TABLE IF EXISTS mcp_tool_audit CASCADE;
+DROP TABLE IF EXISTS agent_approvals CASCADE;
+DROP TABLE IF EXISTS agent_runs CASCADE;
+DROP TABLE IF EXISTS ai_feedback CASCADE;
+DROP TABLE IF EXISTS ai_requests CASCADE;
+DROP TABLE IF EXISTS ai_prompt_versions CASCADE;
+DROP TABLE IF EXISTS ai_document_chunks CASCADE;
+DROP TABLE IF EXISTS ai_documents CASCADE;

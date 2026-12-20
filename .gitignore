@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Builds
+.next/
+dist/
+build/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+secrets/
+
+# Logs & Temp
+logs/
+*.log
+tmp/
+.DS_Store
+Thumbs.db
+
+# Backups & Local Artifacts
+*.dump
+*.sql.gz
+backups/*.bak
+services/analytics/data/checkpoints/
