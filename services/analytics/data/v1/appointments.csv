@@ -1,0 +1,9 @@
+appointment_id,tenant_id,department,provider_id,starts_at,ends_at,checked_in_at,started_at,status,age_band
+APPT-001,tenant-medicore-main,Cardiology,DR-PATEL,2026-12-01T09:00:00Z,2026-12-01T09:30:00Z,2026-12-01T08:55:00Z,2026-12-01T09:05:00Z,completed,35-44
+APPT-002,tenant-medicore-main,Cardiology,DR-PATEL,2026-12-01T09:30:00Z,2026-12-01T10:00:00Z,2026-12-01T09:20:00Z,2026-12-01T09:38:00Z,completed,55-64
+APPT-003,tenant-medicore-main,General Medicine,DR-CHEN,2026-12-01T10:00:00Z,2026-12-01T10:30:00Z,,,cancelled,25-34
+APPT-004,tenant-medicore-main,General Medicine,DR-CHEN,2026-12-01T10:30:00Z,2026-12-01T11:00:00Z,2026-12-01T10:25:00Z,2026-12-01T10:32:00Z,completed,45-54
+APPT-005,tenant-medicore-main,Cardiology,DR-PATEL,2026-12-01T11:00:00Z,2026-12-01T11:30:00Z,,,no_show,65+
+APPT-005,tenant-medicore-main,Cardiology,DR-PATEL,2026-12-01T11:00:00Z,2026-12-01T11:30:00Z,,,no_show,65+
+APPT-BAD,tenant-medicore-main,Cardiology,DR-PATEL,not-a-timestamp,2026-12-01T12:00:00Z,,,completed,35-44
+APPT-006,tenant-medicore-main,General Medicine,DR-CHEN,2026-12-01T13:00:00Z,2026-12-01T13:30:00Z,2026-12-01T12:58:00Z,2026-12-01T13:14:00Z,completed,18-24
