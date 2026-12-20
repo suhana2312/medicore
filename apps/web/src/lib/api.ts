@@ -64,7 +64,18 @@ export async function apiFetch<T>(
   });
 
   const text = await res.text();
-  const data = text ? JSON.parse(text) : {};
+  let data: unknown = {};
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new ApiClientError(
+        res.status,
+        'NON_JSON_RESPONSE',
+        `Server returned an unexpected non-JSON response (${res.status}). Check that the API endpoint is reachable.`
+      );
+    }
+  }
   if (!res.ok) {
     const err = data as ApiErrorPayload;
     throw new ApiClientError(
