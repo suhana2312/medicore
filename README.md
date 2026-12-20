@@ -6,7 +6,7 @@
 
 | Resource | Link | Notes |
 | --- | --- | --- |
-| **Live Web App (HTTPS Preview)** | **https://6a4d1bfa18c3ee.app.lhr.life** | Live single-origin Next.js UI + `/api/v1/*` proxy *(temporary free `localhost.run` tunnel; rotates periodically while host PC runs)* |
+| **Live Web App (HTTPS Preview)** | **https://386d074bcb3a32.app.lhr.life** | Live single-origin Next.js UI + `/api/v1/*` proxy *(temporary free `localhost.run` tunnel; rotates periodically while host PC runs)* |
 | **GitHub Repository** | **https://github.com/suhana2312/medicore** | Full source code, Dockerfiles, migrations, tests, CI/CD, and docs |
 | **One-Click Cloud Deploy (Render)** | **https://render.com/deploy?repo=https://github.com/suhana2312/medicore** | Deploys `medicore-web`, `medicore-api`, and `medicore-analytics` permanently via [`render.yaml`](render.yaml) |
 | **OpenAPI 3.1 Specification** | [`docs/openapi.json`](docs/openapi.json) | Live explorer served at `/api/v1/docs` on the API server |
