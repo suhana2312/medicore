@@ -177,12 +177,12 @@
       <a href="https://github.com/suhana2312/medicore">https://github.com/suhana2312/medicore</a>
     </div>
     <div>
-      <strong>Live HTTPS Preview (Single-Origin)</strong>
-      <a href="https://386d074bcb3a32.app.lhr.life">https://386d074bcb3a32.app.lhr.life</a>
+      <strong>Live Web App (Permanent HTTPS)</strong>
+      <a href="https://medicore-web-8wr4.onrender.com">https://medicore-web-8wr4.onrender.com</a>
     </div>
     <div>
-      <strong>One-Click Render Blueprint Deploy</strong>
-      <a href="https://render.com/deploy?repo=https://github.com/suhana2312/medicore">render.com/deploy (render.yaml)</a>
+      <strong>Live API &amp; FastAPI Swagger</strong>
+      <span>medicore-api-dj1j.onrender.com • medicore-analytics-vzgl.onrender.com</span>
     </div>
     <div>
       <strong>GitHub Actions CI/CD Status</strong>
@@ -386,7 +386,7 @@
     <tr><td>11</td><td>Healthcare CI/CD + AI quality gates</td><td><span class="badge pass">Completed</span></td><td><code>.github/workflows/ci.yml</code></td><td>All CI jobs passed green on GitHub Actions.</td></tr>
     <tr><td>12</td><td>Privacy &amp; workflow testing + AI eval</td><td><span class="badge pass">Completed</span></td><td><code>api.test.ts</code>, <code>test_analytics.py</code>, <code>evalRunner.ts</code></td><td>22/22 automated tests/evals passing.</td></tr>
     <tr><td>13</td><td>Healthcare API docs + AI/agent docs</td><td><span class="badge pass">Completed</span></td><td><code>docs/openapi.json</code>, <code>postman_collection.json</code>, <code>/api/v1/docs</code></td><td>Self-contained API Explorer &amp; FastAPI Swagger.</td></tr>
-    <tr><td>14</td><td>Secure hospital deployment + observability</td><td><span class="badge partial">Partial</span></td><td><code>infra/nginx/nginx.conf</code>, <code>render.yaml</code>, <code>db/scripts/*</code></td><td>Live TLS preview active; permanent Render deploy ready.</td></tr>
+    <tr><td>14</td><td>Secure hospital deployment + observability</td><td><span class="badge pass">Completed</span></td><td><code>infra/nginx/nginx.conf</code>, <code>render.yaml</code>, <code>db/scripts/*</code></td><td>3 live permanent HTTPS Render services deployed.</td></tr>
     <tr><td>15</td><td>Healthcare incident simulation + resilience</td><td><span class="badge pass">Completed</span></td><td><code>docs/incident-reports/README.md</code>, Admin Console</td><td>All 6 scenarios tested &amp; documented.</td></tr>
   </tbody>
 </table>
@@ -425,7 +425,7 @@
       <li><strong>Preview DB</strong>: Deterministic <code>memory</code> store locally; real PostgreSQL 16 + <code>pgvector</code> in Docker &amp; CI.</li>
       <li><strong>LLM Provider</strong>: Deterministic <code>mock</code> default; switchable via <code>AI_PROVIDER=openai_compatible</code>.</li>
       <li><strong>FHIR &amp; Comms</strong>: Built-in local FHIR R4 mock + sandbox email/SMS outbox.</li>
-      <li><strong>Preview URL</strong>: Free <code>localhost.run</code> TLS tunnel rotates periodically; use <code>render.yaml</code> for permanent hosting.</li>
+      <li><strong>Production Demo Hosting</strong>: Permanent HTTPS Render services (<code>medicore-web</code>, <code>medicore-api</code>, <code>medicore-analytics</code>); free tier may cold-start ~15s after idle.</li>
     </ul>
   </div>
 </div>
